@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 2,
+  "id": "skills-update",
+  "name": "Skills Update",
+  "version": "0.1.0",
+  "description": "Unofficial. Shows when global npx skills or twg have updates and updates them on a click.",
+  "author": { "name": "and3r817", "url": "https://github.com/and3r817" },
+  "repository": "https://github.com/and3r817/orca-skills-update",
+  "license": "MIT",
+  "engines": { "orca": ">=1.4.248" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "commands": [{ "id": "skills.update", "title": "Update skills and twg" }],
+    "statusBarItems": [
+      { "id": "skills", "icon": "refresh", "text": "Skills", "tooltip": "Checking for updates…", "command": "skills.update" }
+    ]
+  }
+}
