@@ -23,8 +23,14 @@ export function createWorker(
     }
     const show = (look: Look): Promise<unknown> => orca.host.call('statusBar.update', { id: ITEM, text: 'Skills', ...look })
     let busy = false
+    let checking: Promise<string> | undefined
 
-    const check = async (): Promise<string> => {
+    const check = (): Promise<string> => {
+      checking = findAndShow()
+      return checking
+    }
+
+    const findAndShow = async (): Promise<string> => {
       const updates = await findUpdates(run)
       if (!updates) {
         orca.log('update check failed')
@@ -40,6 +46,7 @@ export function createWorker(
       if (busy) return 'busy'
       busy = true
       try {
+        await checking
         await show({ tooltip: 'Updating…' })
         const failure = await applyUpdates(run)
         if (!failure) return await check()

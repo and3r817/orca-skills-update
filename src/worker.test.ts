@@ -92,6 +92,30 @@ test('a second click during an update returns busy', async () => {
   await worker.deactivate()
 })
 
+test('a click during a running check waits for it, so the old result does not win', async () => {
+  let releaseCheck = (): void => {}
+  const startCheck = new Promise<CommandResult>((resolve) => {
+    releaseCheck = () => resolve({ code: 0, output: '↑ alpha has an update\n' })
+  })
+  let skillChecks = 0
+  const run = fake({
+    ...fresh,
+    ...updated,
+    'npx -y skills check -g': () => {
+      skillChecks += 1
+      return skillChecks === 1 ? startCheck : Promise.resolve({ code: 0, output: '' })
+    }
+  })
+  const worker = await mountWorker(createWorker(run, DAY))
+  const click = worker.command('skills.update')
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  releaseCheck()
+  await click
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  assert.equal(last(worker)?.tooltip, 'Skills and twg are up to date')
+  await worker.deactivate()
+})
+
 test('a failed update keeps the download icon and logs the output', async () => {
   const worker = await mountWorker(createWorker(fake({ ...stale, ...brokenUpdate }), DAY))
   await worker.command('skills.update')

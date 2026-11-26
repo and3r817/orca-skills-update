@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "skills-update",
   "name": "Skills Update",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Unofficial. Shows when global npx skills or twg have updates and updates them on a click.",
   "author": { "name": "and3r817", "url": "https://github.com/and3r817" },
   "repository": "https://github.com/and3r817/orca-skills-update",
